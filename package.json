@@ -1,0 +1,26 @@
+{
+  "name": "content-factory",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CONTENT FACTORY \u2014 AI media production platform (M0: Render Core)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run test -w @content-factory/schema && npm run test -w @content-factory/render-core && npm run test -w @content-factory/store && npm run test -w @content-factory/orchestrator",
+    "test:render": "npm run test:render -w @content-factory/render-core",
+    "cf": "npm run cf -w @content-factory/render-core --",
+    "demo": "npm run cf -w @content-factory/render-core -- render ../../examples/m0-demo.json -o ../../out/m0-demo.mp4",
+    "dev:web": "npm run dev -w @content-factory/web",
+    "build:web": "npm run build -w @content-factory/web",
+    "start:web": "npm run start -w @content-factory/web",
+    "worker": "npm run start -w @content-factory/worker",
+    "bot": "npm run start -w @content-factory/bot",
+    "seed": "npm run seed -w @content-factory/worker"
+  }
+}
