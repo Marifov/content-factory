@@ -5,7 +5,8 @@
  *  2. semantic (Gemini, if GEMINI_API_KEY): composition, typography, motion,
  *     camera, transitions, audio rhythm as JSON.
  */
-import { FFMPEG, FFPROBE, run } from "@content-factory/render-core";
+// light import: only the ffmpeg runner, not the Remotion renderer (keeps web functions small)
+import { FFMPEG, FFPROBE, run } from "@content-factory/render-core/src/audio/media";
 import type { ReferenceAnalysis } from "@content-factory/store";
 import { config } from "./config";
 import { gemini, geminiUpload } from "./providers/gemini";

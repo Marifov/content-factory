@@ -24,6 +24,22 @@ export default {
   experimental: {
     serverComponentsExternalPackages: ["@remotion/renderer", "@remotion/bundler", "@aws-sdk/client-s3", "esbuild"],
     serverActions: { bodySizeLimit: "2mb" },
+    // monorepo: trace files from the repo root; ship the template + schema source the server reads at runtime
+    outputFileTracingRoot: root,
+    outputFileTracingIncludes: {
+      "/**": ["../../examples/**", "../../packages/schema/src/index.ts"],
+    },
+    // the Remotion renderer, bundler and their native binaries only run in the worker, never in web functions
+    outputFileTracingExcludes: {
+      "/**": [
+        "../../node_modules/@remotion/renderer/**",
+        "../../node_modules/@remotion/bundler/**",
+        "../../node_modules/@remotion/compositor-*/**",
+        "../../node_modules/@esbuild/**",
+        "../../node_modules/esbuild/**",
+        "../../node_modules/webpack/**",
+      ],
+    },
   },
   env: { CF_ADMIN_PASSWORD_SET: process.env.CF_ADMIN_PASSWORD ? "1" : "" },
   // the Remotion Player resolves media via staticFile("assets/<path>")
