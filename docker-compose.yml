@@ -1,0 +1,26 @@
+# web (panel) + worker (render/AI queue) + bot, sharing one data volume.
+services:
+  web:
+    build: .
+    env_file: .env
+    environment: { CF_DATA_DIR: /data }
+    ports: ["3000:3000"]
+    volumes: [cf-data:/data]
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["npm", "run", "worker"]
+    env_file: .env
+    environment: { CF_DATA_DIR: /data }
+    volumes: [cf-data:/data]
+    restart: unless-stopped
+  bot:
+    build: .
+    command: ["npm", "run", "bot"]
+    env_file: .env
+    environment: { CF_DATA_DIR: /data }
+    volumes: [cf-data:/data]
+    restart: unless-stopped
+    profiles: ["bot"] # start with: docker compose --profile bot up -d
+volumes:
+  cf-data:

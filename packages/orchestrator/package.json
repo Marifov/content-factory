@@ -1,0 +1,19 @@
+{
+  "name": "@content-factory/orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@content-factory/render-core": "0.1.0",
+    "@content-factory/schema": "0.1.0",
+    "@content-factory/store": "0.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}

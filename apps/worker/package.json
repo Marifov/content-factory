@@ -1,0 +1,19 @@
+{
+  "name": "@content-factory/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/worker.ts",
+    "once": "tsx src/worker.ts --once",
+    "seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@content-factory/orchestrator": "0.1.0",
+    "@content-factory/render-core": "0.1.0",
+    "@content-factory/store": "0.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}
